@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ज्योतिष को समझें | Astrojak Customer Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 13.5mm 0;
+  }
+  :root {
+    --cream: #fffdf5;
+    --paper: #fffaf0;
+    --ink: #1a1a1a;
+    --muted: #595959;
+    --orange: #e85f00;
+    --saffron: #f8b700;
+    --line: #eadfc8;
+    --pale: #fff2d6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    color: var(--ink);
+    background: #e9e5dc;
+    font-family: "Nirmala UI", "Mangal", "Arial Unicode MS", sans-serif;
+    font-size: 10.1pt;
+    line-height: 1.48;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 265mm;
+    padding: 0 19mm 12mm;
+    margin: 9mm auto;
+    overflow: hidden;
+    background: var(--cream);
+    break-after: page;
+  }
+  .page:last-child { break-after: auto; }
+  .topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 4mm;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 8pt;
+    letter-spacing: .08em;
+  }
+  .brand { color: var(--ink); font-weight: 800; letter-spacing: .15em; }
+  .brand-mark {
+    display: inline-grid;
+    width: 7mm;
+    height: 7mm;
+    margin-right: 2mm;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--orange);
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 9pt;
+    letter-spacing: 0;
+    vertical-align: middle;
+  }
+  .footer {
+    position: absolute;
+    right: 19mm;
+    bottom: 9mm;
+    left: 19mm;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 3mm;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 7.5pt;
+  }
+  .footer a { color: var(--muted); text-decoration: none; }
+  h1, h2, h3, p { margin-top: 0; }
+  h1 { margin-bottom: 5mm; font-size: 32pt; line-height: 1.18; letter-spacing: -.025em; }
+  h2 { margin-bottom: 2.5mm; font-size: 21pt; line-height: 1.23; }
+  h3 { margin-bottom: 1.5mm; font-size: 12pt; line-height: 1.3; }
+  p { margin-bottom: 3mm; }
+  .eyebrow {
+    margin: 9mm 0 3mm;
+    color: var(--orange);
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: .13em;
+  }
+  .lead { max-width: 154mm; color: var(--muted); font-size: 12pt; line-height: 1.55; }
+  .rule { width: 20mm; height: 1.5mm; margin: 6mm 0; border-radius: 3mm; background: var(--saffron); }
+  .small { color: var(--muted); font-size: 8.6pt; }
+  .note {
+    padding: 4mm 5mm;
+    border: 1px solid #f1d9a5;
+    border-left: 1.3mm solid var(--saffron);
+    border-radius: 2mm;
+    background: #fff7e6;
+  }
+  .note p:last-child { margin-bottom: 0; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
+  .card {
+    padding: 4mm;
+    border: 1px solid var(--line);
+    border-radius: 3mm;
+    background: #fffefa;
+  }
+  .card p:last-child { margin-bottom: 0; }
+  .tag {
+    display: inline-block;
+    margin-bottom: 2mm;
+    padding: 1mm 2.2mm;
+    border-radius: 5mm;
+    background: var(--pale);
+    color: #7a3a00;
+    font-size: 7.4pt;
+    font-weight: 700;
+  }
+  .cover {
+    background:
+      radial-gradient(ellipse at 92% 10%, rgba(248,183,0,.24), transparent 25%),
+      radial-gradient(ellipse at 3% 95%, rgba(232,95,0,.12), transparent 27%),
+      var(--cream);
+  }
+  .cover .topline { border: 0; }
+  .cover-main { margin-top: 31mm; }
+  .cover h1 { max-width: 165mm; font-size: 38pt; }
+  .cover .lead { max-width: 144mm; font-size: 14pt; }
+  .cover-art {
+    position: absolute;
+    right: 12mm;
+    bottom: 39mm;
+    width: 88mm;
+    height: 88mm;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ecd7ad;
+    border-radius: 50%;
+    background: rgba(255,255,255,.55);
+  }
+  .cover-art img { width: 76mm; height: 76mm; object-fit: contain; mix-blend-mode: multiply; }
+  .cover-badge {
+    position: absolute;
+    bottom: 26mm;
+    left: 19mm;
+    padding: 3mm 5mm;
+    border-radius: 2mm;
+    background: var(--ink);
+    color: white;
+    font-size: 9pt;
+  }
+  .contents { margin-top: 5mm; padding: 0; list-style: none; }
+  .contents li { display: flex; gap: 3mm; padding: 2.3mm 0; border-bottom: 1px dotted var(--line); }
+  .contents b { color: var(--orange); min-width: 8mm; }
+  .chart {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5mm;
+    margin: 4mm 0;
+    padding: 3mm;
+    border: 1px solid var(--line);
+    border-radius: 3mm;
+    background: #fffefa;
+  }
+  .chart img { width: 100%; max-height: 69mm; object-fit: contain; }
+  .chart-copy { padding-right: 3mm; }
+  .chart-copy p:last-child { margin-bottom: 0; }
+  .list-compact { margin: 1mm 0 0; padding-left: 5mm; }
+  .list-compact li { margin-bottom: 1.6mm; }
+  .houses { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 3mm; }
+  .house {
+    display: grid;
+    grid-template-columns: 9mm 1fr;
+    gap: 2mm;
+    padding: 2.2mm 2.5mm;
+    border: 1px solid var(--line);
+    border-radius: 2mm;
+    background: #fffefa;
+  }
+  .house-num { color: var(--orange); font-weight: 800; }
+  .house strong { display: block; font-size: 9pt; }
+  .house span:last-child { color: var(--muted); font-size: 7.9pt; }
+  .grahas { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; }
+  .graha { min-height: 29mm; }
+  .graha .symbol { float: right; color: var(--orange); font-family: Georgia, serif; font-size: 19pt; }
+  .rashi { min-height: 31mm; }
+  .rashi .order { color: var(--orange); font-size: 8pt; font-weight: 800; }
+  .steps { display: grid; gap: 2.3mm; }
+  .step { display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; align-items: start; }
+  .step-num {
+    display: grid; width: 8mm; height: 8mm; place-items: center;
+    border-radius: 50%; background: var(--orange); color: white; font-weight: 800;
+  }
+  .step p { margin-bottom: 0; }
+  .formula {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 4mm 0;
+  }
+  .formula .card { text-align: center; }
+  .formula .big { color: var(--orange); font-size: 14pt; font-weight: 800; }
+  .cta {
+    margin-top: 5mm;
+    padding: 6mm;
+    border-radius: 3mm;
+    background: var(--ink);
+    color: white;
+  }
+  .cta h3 { color: #ffd35a; font-size: 14pt; }
+  .cta p { margin-bottom: 2mm; }
+  .cta a { color: white; font-weight: 700; text-decoration: none; }
+  .source-list { padding-left: 5mm; }
+  .source-list li { margin-bottom: 2mm; }
+  .disclaimer { margin-top: 4mm; font-size: 8.3pt; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 3mm; }
+  .pill { padding: 1.2mm 2.4mm; border: 1px solid var(--line); border-radius: 9mm; background: #fffefa; font-size: 8pt; }
+  @media screen {
+    .page { box-shadow: 0 5px 25px rgba(0,0,0,.13); }
+  }
+  @media print {
+    body { background: white; }
+    .page { margin: 0; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="topline">
+    <span class="brand"><span class="brand-mark">A</span>ASTROJAK</span>
+    <span>ASTROLOGY SEEKHO · CUSTOMER GUIDE</span>
+  </div>
+  <div class="cover-main">
+    <div class="eyebrow">A BEGINNER-FRIENDLY GUIDE · ग्राहक ज्ञान पुस्तिका</div>
+    <h1>ज्योतिष को समझें</h1>
+    <p class="lead">कुंडली, ग्रह, भाव, राशियाँ और व्यक्तिगत रीडिंग की तैयारी — सरल भाषा में एक उपयोगी परिचय।</p>
+    <div class="rule"></div>
+    <p class="small">परंपरागत वैदिक ज्योतिष की शब्दावली और सामान्य अध्ययन के लिए। यह आपकी व्यक्तिगत जन्म-कुंडली का विश्लेषण नहीं है।</p>
+  </div>
+  <div class="cover-art"><img src="../Reference/kundali_chart.png" alt="उत्तर भारतीय शैली का कुंडली चार्ट"></div>
+  <div class="cover-badge">Astrojak · Trusted Astrologer of India</div>
+  <div class="footer"><span>ज्योतिष को समझें · शुरुआती मार्गदर्शिका</span><span>01</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ASTROJAK</span><span>01 · शुरुआत</span></div>
+  <div class="eyebrow">पहले समझें</div>
+  <h2>ज्योतिष क्या है?</h2>
+  <p class="lead">ज्योतिष एक पुरानी सांस्कृतिक और व्याख्यात्मक परंपरा है, जिसमें जन्म के समय आकाशीय पिंडों की स्थितियों को प्रतीकों के रूप में पढ़ा जाता है। वैदिक ज्योतिष में जन्म-कुंडली को व्यक्ति के जीवन-विषयों पर चिंतन और मार्गदर्शन का एक ढाँचा माना जाता है।</p>
+  <div class="note">
+    <h3>इसे कैसे लें?</h3>
+    <p>इसे आत्मचिंतन और परंपरागत मार्गदर्शन के रूप में देखें—न कि निश्चित भविष्यवाणी, वैज्ञानिक निदान या किसी निर्णय का अकेला आधार। अलग-अलग ज्योतिषी और परंपराएँ एक ही चार्ट की व्याख्या अलग कर सकती हैं।</p>
+  </div>
+  <div class="eyebrow">इस गाइड में</div>
+  <ul class="contents">
+    <li><b>02</b><span>जन्म-कुंडली और 12 भाव</span></li>
+    <li><b>03</b><span>नौ ग्रह (नवग्रह): पारंपरिक संकेत</span></li>
+    <li><b>04</b><span>बारह राशियाँ और तीन मुख्य आधार</span></li>
+    <li><b>05</b><span>कुंडली पढ़ने का सरल तरीका</span></li>
+    <li><b>06</b><span>दशा, गोचर और समय-आधारित व्याख्या</span></li>
+    <li><b>07</b><span>रीडिंग की तैयारी, सीमाएँ और जिम्मेदार उपयोग</span></li>
+    <li><b>08</b><span>Astrojak से जुड़ें · शब्दावली और स्रोत</span></li>
+  </ul>
+  <div class="eyebrow">तीन सवालों का शुरुआती सूत्र</div>
+  <div class="formula">
+    <div class="card"><div class="big">कौन?</div><strong>ग्रह</strong><p class="small">किस प्रतीक या जीवन-ऊर्जा की बात हो रही है?</p></div>
+    <div class="card"><div class="big">कहाँ?</div><strong>भाव</strong><p class="small">चार्ट का कौन-सा जीवन-क्षेत्र जुड़ा है?</p></div>
+    <div class="card"><div class="big">कैसे?</div><strong>राशि</strong><p class="small">उसका स्वभाव या अभिव्यक्ति कैसी मानी जाती है?</p></div>
+  </div>
+  <div class="footer"><span>Astrojak · शैक्षिक परिचय, व्यक्तिगत रीडिंग नहीं</span><span>02</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ASTROJAK</span><span>02 · कुंडली और भाव</span></div>
+  <div class="eyebrow">जन्म-कुंडली</div>
+  <h2>चार्ट को नक्शे की तरह पढ़ें</h2>
+  <p>जन्म-कुंडली (जन्म पत्रिका / Kundli) जन्म की तारीख, समय और स्थान के आधार पर बनाया गया एक पारंपरिक चार्ट है। इसमें ग्रहों और लग्न को राशियों तथा भावों के संदर्भ में रखा जाता है। उत्तर भारतीय चार्ट में घरों की आकृति तय रहती है; अलग-अलग घरों में राशियाँ और ग्रह दिखाए जाते हैं।</p>
+  <div class="chart">
+    <img src="../Reference/kundali_chart.png" alt="उत्तर भारतीय शैली में बारह भावों का नमूना चार्ट">
+    <div class="chart-copy">
+      <span class="tag">चार्ट पढ़ने का संकेत</span>
+      <h3>भाव = जीवन के विषय</h3>
+      <p>भावों को पारंपरिक रूप से जीवन के अलग-अलग क्षेत्रों से जोड़ा जाता है। ये विषय संकेत हैं, न कि किसी परिणाम की गारंटी। चार्ट के घरों की दृश्य-स्थिति शैली के अनुसार बदल सकती है।</p>
+      <p class="small">चित्र: इस गाइड के साथ दी गई शैक्षिक नमूना कुंडली। यह किसी ग्राहक की व्यक्तिगत कुंडली नहीं है।</p>
+    </div>
+  </div>
+  <div class="houses">
+    <div class="house"><span class="house-num">01</span><span><strong>स्व / लग्न</strong><span>व्यक्तित्व, देह, जीवन-दृष्टि</span></span></div>
+    <div class="house"><span class="house-num">02</span><span><strong>संसाधन</strong><span>धन, वाणी, परिवार, संचित मूल्य</span></span></div>
+    <div class="house"><span class="house-num">03</span><span><strong>प्रयास</strong><span>साहस, कौशल, संचार, भाई-बहन</span></span></div>
+    <div class="house"><span class="house-num">04</span><span><strong>घर / सुख</strong><span>माँ, घरेलू जीवन, जड़ें, संपत्ति</span></span></div>
+    <div class="house"><span class="house-num">05</span><span><strong>सृजन</strong><span>शिक्षा, रचनात्मकता, संतान, बुद्धि</span></span></div>
+    <div class="house"><span class="house-num">06</span><span><strong>सेवा / चुनौती</strong><span>दिनचर्या, काम, प्रतिस्पर्धा, ऋण</span></span></div>
+    <div class="house"><span class="house-num">07</span><span><strong>साझेदारी</strong><span>विवाह, सहयोग, सार्वजनिक संबंध</span></span></div>
+    <div class="house"><span class="house-num">08</span><span><strong>परिवर्तन</strong><span>गहराई, साझा संसाधन, अनिश्चितता</span></span></div>
+    <div class="house"><span class="house-num">09</span><span><strong>अर्थ / विस्तार</strong><span>गुरु, दर्शन, उच्च अध्ययन, यात्रा</span></span></div>
+    <div class="house"><span class="house-num">10</span><span><strong>कर्म / कार्य</strong><span>करियर, जिम्मेदारी, प्रतिष्ठा</span></span></div>
+    <div class="house"><span class="house-num">11</span><span><strong>लाभ / समुदाय</strong><span>लक्ष्य, आय, मित्र और नेटवर्क</span></span></div>
+    <div class="house"><span class="house-num">12</span><span><strong>अंतर्मुखता</strong><span>खर्च, विश्राम, एकांत, आध्यात्मिकता</span></span></div>
+  </div>
+  <p class="small" style="margin-top:3mm">भावों के अर्थ स्कूल, लग्न, ग्रह-दृष्टि और पूरे चार्ट के संदर्भ से समझे जाते हैं—सिर्फ एक शब्द से निष्कर्ष नहीं निकाला जाता।</p>
+  <div class="footer"><span>Astrojak · बारह भावों के सामान्य पारंपरिक संकेत</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ASTROJAK</span><span>03 · नवग्रह</span></div>
+  <div class="eyebrow">नौ ग्रह · पारंपरिक ज्योतिषीय प्रतीक</div>
+  <h2>नवग्रहों का परिचय</h2>
+  <p class="small">ज्योतिष में “ग्रह” शब्द एक पारंपरिक श्रेणी है। राहु और केतु को छाया-बिंदु (चंद्र-पथ के नोड) कहा जाता है; वे भौतिक ग्रह नहीं हैं। नीचे दिए अर्थ सामान्य संकेत हैं, व्यक्तिगत निष्कर्ष नहीं।</p>
+  <div class="grahas">
+    <div class="card graha"><span class="symbol">☉</span><span class="tag">सूर्य</span><h3>आत्म-अभिव्यक्ति</h3><p class="small">आत्मविश्वास, पहचान, नेतृत्व, अधिकार और उद्देश्य।</p></div>
+    <div class="card graha"><span class="symbol">☽</span><span class="tag">चंद्र</span><h3>मन और भाव</h3><p class="small">मनःस्थिति, देखभाल, आदतें, सहजता और भावनात्मक ज़रूरतें।</p></div>
+    <div class="card graha"><span class="symbol">♂</span><span class="tag">मंगल</span><h3>ऊर्जा और पहल</h3><p class="small">साहस, क्रिया, प्रतिस्पर्धा, इच्छा-शक्ति और सीमाएँ।</p></div>
+    <div class="card graha"><span class="symbol">☿</span><span class="tag">बुध</span><h3>विचार और संवाद</h3><p class="small">सीखना, तर्क, भाषा, व्यापार और सूचना का आदान-प्रदान।</p></div>
+    <div class="card graha"><span class="symbol">♃</span><span class="tag">गुरु / बृहस्पति</span><h3>विस्तार और ज्ञान</h3><p class="small">शिक्षा, विश्वास, मार्गदर्शन, उदारता और विकास।</p></div>
+    <div class="card graha"><span class="symbol">♀</span><span class="tag">शुक्र</span><h3>संबंध और सौंदर्य</h3><p class="small">स्नेह, आनंद, कला, आकर्षण, सामंजस्य और मूल्य।</p></div>
+    <div class="card graha"><span class="symbol">♄</span><span class="tag">शनि</span><h3>अनुशासन और समय</h3><p class="small">धैर्य, संरचना, कर्तव्य, सीमाएँ और क्रमिक प्रयास।</p></div>
+    <div class="card graha"><span class="symbol">☊</span><span class="tag">राहु</span><h3>तीव्र इच्छा</h3><p class="small">महत्वाकांक्षा, नए अनुभव और अपरिचित दिशाओं का प्रतीक।</p></div>
+    <div class="card graha"><span class="symbol">☋</span><span class="tag">केतु</span><h3>अंतर्दृष्टि / विरक्ति</h3><p class="small">अंतर्मुखता, अलगाव, अनुभव से सीख और मुक्ति की प्रवृत्ति।</p></div>
+  </div>
+  <div class="note" style="margin-top:5mm">
+    <h3>संदर्भ क्यों मायने रखता है?</h3>
+    <p>किसी ग्रह का अर्थ उसके भाव, राशि, अन्य ग्रहों से संबंध, लग्न और संबंधित दशा के साथ पढ़ा जाता है। “शनि = बुरा” या “गुरु = हमेशा अच्छा” जैसी एक-पंक्ति की धारणाएँ अधूरी हैं।</p>
+  </div>
+  <div class="footer"><span>Astrojak · नवग्रह के सामान्य पारंपरिक संकेत</span><span>04</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ASTROJAK</span><span>04 · राशियाँ</span></div>
+  <div class="eyebrow">राशि-चक्र</div>
+  <h2>बारह राशियों की भाषा</h2>
+  <p>राशि चार्ट में ग्रह या लग्न की स्थिति को एक शैली, गुण या संदर्भ देने वाला संकेत है। नामों और परंपरागत गुणों की यह सूची केवल शुरुआती परिचय है; चंद्र राशि, सूर्य राशि और लग्न अलग-अलग हो सकते हैं।</p>
+  <div class="grid-3">
+    <div class="card rashi"><span class="order">01 · मेष</span><h3>पहल और तत्परता</h3><p class="small">आरंभ करना, सीधे आगे बढ़ना।</p></div>
+    <div class="card rashi"><span class="order">02 · वृषभ</span><h3>स्थिरता और धैर्य</h3><p class="small">सुरक्षा, निरंतरता, संसाधन।</p></div>
+    <div class="card rashi"><span class="order">03 · मिथुन</span><h3>जिज्ञासा और संवाद</h3><p class="small">जानकारी, सीखना, विविधता।</p></div>
+    <div class="card rashi"><span class="order">04 · कर्क</span><h3>संवेदना और संरक्षण</h3><p class="small">देखभाल, अपनापन, भावनात्मक आधार।</p></div>
+    <div class="card rashi"><span class="order">05 · सिंह</span><h3>अभिव्यक्ति और नेतृत्व</h3><p class="small">रचनात्मकता, आत्मविश्वास, पहचान।</p></div>
+    <div class="card rashi"><span class="order">06 · कन्या</span><h3>विश्लेषण और कौशल</h3><p class="small">व्यवस्था, बारीकी, सुधार।</p></div>
+    <div class="card rashi"><span class="order">07 · तुला</span><h3>संतुलन और साझेदारी</h3><p class="small">सहयोग, संवाद, सामंजस्य।</p></div>
+    <div class="card rashi"><span class="order">08 · वृश्चिक</span><h3>गहराई और परिवर्तन</h3><p class="small">एकाग्रता, गोपनीयता, पुनर्निर्माण।</p></div>
+    <div class="card rashi"><span class="order">09 · धनु</span><h3>खोज और दृष्टि</h3><p class="small">ज्ञान, विश्वास, नए क्षितिज।</p></div>
+    <div class="card rashi"><span class="order">10 · मकर</span><h3>लक्ष्य और संरचना</h3><p class="small">जिम्मेदारी, योजना, दृढ़ता।</p></div>
+    <div class="card rashi"><span class="order">11 · कुंभ</span><h3>विचार और समुदाय</h3><p class="small">नवीन सोच, समूह, सामाजिक दृष्टि।</p></div>
+    <div class="card rashi"><span class="order">12 · मीन</span><h3>कल्पना और करुणा</h3><p class="small">संवेदनशीलता, अंतर्ज्ञान, कल्पनाशीलता।</p></div>
+  </div>
+  <div class="eyebrow">तीन अलग संदर्भ</div>
+  <div class="grid-3">
+    <div class="card"><span class="tag">लग्न</span><p class="small">जन्म के क्षण में पूर्वी क्षितिज पर उठती राशि; कुंडली की रूपरेखा तय करने में महत्वपूर्ण।</p></div>
+    <div class="card"><span class="tag">चंद्र राशि</span><p class="small">चंद्रमा जिस राशि में हो; वैदिक परंपरा में मन और कई समय-निर्धारण पद्धतियों में उपयोग।</p></div>
+    <div class="card"><span class="tag">सूर्य राशि</span><p class="small">सूर्य जिस राशि में हो; व्यापक लोकप्रिय ज्योतिष में अक्सर इसी का उल्लेख होता है।</p></div>
+  </div>
+  <p class="small" style="margin-top:4mm">सटीक राशि-स्थिति पद्धति और गणना-मानकों के अनुसार बदल सकती है। केवल जन्म-महीने से वैदिक लग्न या पूरी कुंडली तय नहीं होती।</p>
+  <div class="footer"><span>Astrojak · राशियों के सामान्य पारंपरिक संकेत</span><span>05</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ASTROJAK</span><span>05 · पढ़ने की विधि</span></div>
+  <div class="eyebrow">कुंडली पढ़ना सीखें</div>
+  <h2>एक चार्ट, कई जुड़े हुए संकेत</h2>
+  <p>अच्छी व्याख्या पूरे चार्ट को देखकर बनती है। एक ग्रह, एक भाव या एक योग देखकर जीवन का निश्चित निष्कर्ष निकालना सही तरीका नहीं है।</p>
+  <div class="steps">
+    <div class="step"><span class="step-num">1</span><div><h3>जन्म-विवरण की पुष्टि</h3><p>तारीख, यथासंभव सटीक समय और जन्म-स्थान से शुरू करें। समय-अंतर लग्न और भावों की गणना को प्रभावित कर सकता है।</p></div></div>
+    <div class="step"><span class="step-num">2</span><div><h3>लग्न और चार्ट-शैली पहचानें</h3><p>कुंडली किस शैली में बनी है, लग्न कौन-सा है, और घरों/राशियों को चार्ट में कैसे दिखाया गया है—यह पहले समझें।</p></div></div>
+    <div class="step"><span class="step-num">3</span><div><h3>सवाल से जुड़ा भाव देखें</h3><p>काम, शिक्षा, संबंध या धन जैसे विषय के लिए संबंधित भावों और उनके स्वामी ग्रहों को संदर्भ में देखें।</p></div></div>
+    <div class="step"><span class="step-num">4</span><div><h3>ग्रह + भाव + राशि जोड़ें</h3><p>ग्रह का पारंपरिक संकेत, वह किस भाव में है और किस राशि में है—इन तीनों को एक साथ पढ़ें।</p></div></div>
+    <div class="step"><span class="step-num">5</span><div><h3>संबंध और समय-जाँच</h3><p>दृष्टि, युति, ग्रह-बल तथा जिस दशा/गोचर पर सवाल है, उसे शामिल करें। एक संकेत को अलग करके न देखें।</p></div></div>
+    <div class="step"><span class="step-num">6</span><div><h3>संतुलित, व्यावहारिक सार</h3><p>संभावनाएँ, चुनौतियाँ और उपयोगी अगले कदम समझें। निश्चित गारंटी या भय-आधारित निष्कर्ष से बचें।</p></div></div>
+  </div>
+  <div class="eyebrow">शिक्षण के लिए काल्पनिक उदाहरण</div>
+  <div class="note">
+    <p><strong>मान लें:</strong> कोई व्यक्ति काम और जिम्मेदारी पर चर्चा करना चाहता है। ज्योतिषी कार्य-क्षेत्र से जुड़े भाव, उनके स्वामी, वहाँ स्थित ग्रह और चार्ट के व्यापक संदर्भ को देख सकता है। इससे बातचीत के विषय बनते हैं—जैसे प्राथमिकताएँ, धैर्य या कौशल-विकास।</p>
+    <p><strong>यह क्या नहीं है:</strong> किसी खास पद, वेतन, तारीख या सफलता का वादा नहीं। उदाहरण किसी वास्तविक व्यक्ति की कुंडली या भविष्यवाणी पर आधारित नहीं है।</p>
+  </div>
+  <div class="footer"><span>Astrojak · सामान्य शैक्षिक उदाहरण</span><span>06</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ASTROJAK</span><span>06 · समय और सावधानी</span></div>
+  <div class="eyebrow">समय-आधारित संकेत</div>
+  <h2>दशा और गोचर को संदर्भ में समझें</h2>
+  <div class="grid-2">
+    <div class="card">
+      <span class="tag">दशा</span>
+      <h3>कुंडली के भीतर समय-चक्र</h3>
+      <p class="small">वैदिक ज्योतिष की कुछ प्रणालियाँ ग्रह-अवधियों (दशाओं) का उपयोग करती हैं। चल रही अवधि को जन्म-कुंडली के ग्रह-संदर्भ के साथ पढ़ा जाता है। अलग दशा-पद्धतियों और गणना-मानकों का उपयोग हो सकता है।</p>
+    </div>
+    <div class="card">
+      <span class="tag">गोचर</span>
+      <h3>वर्तमान आकाश की चाल</h3>
+      <p class="small">गोचर वर्तमान ग्रह-स्थितियों को जन्म-कुंडली के सापेक्ष देखने का तरीका है। इसे अकेले देखकर किसी घटना का निश्चित समय या परिणाम घोषित नहीं किया जाना चाहिए।</p>
+    </div>
+  </div>
+  <div class="eyebrow">एक जिम्मेदार रीडिंग कैसी होती है?</div>
+  <div class="grid-2">
+    <div class="card"><h3>स्पष्ट</h3><p class="small">तकनीकी शब्द समझाए; बताए कि कौन-सी बात पारंपरिक संकेत है और कौन-सी व्यावहारिक सलाह।</p></div>
+    <div class="card"><h3>संतुलित</h3><p class="small">ताकत और चुनौतियों दोनों पर बात करे; डर, शर्म या दबाव पैदा न करे।</p></div>
+    <div class="card"><h3>यथार्थवादी</h3><p class="small">संभावना और अनिश्चितता स्वीकार करे; परिणाम की गारंटी न दे।</p></div>
+    <div class="card"><h3>आपकी agency का सम्मान</h3><p class="small">आपके सवालों और निर्णय-अधिकार का सम्मान करे; किसी उपाय या सेवा के लिए बाध्य न करे।</p></div>
+  </div>
+  <div class="eyebrow">ध्यान रखने योग्य सीमाएँ</div>
+  <div class="note">
+    <ul class="list-compact">
+      <li><strong>भविष्य निश्चित नहीं:</strong> यह परंपरागत व्याख्या है; व्यक्तिगत अनुभव और वास्तविक परिस्थितियाँ अलग होती हैं।</li>
+      <li><strong>स्वास्थ्य:</strong> ज्योतिष चिकित्सा-जाँच, निदान या इलाज का विकल्प नहीं। स्वास्थ्य-संबंधी सवाल पर योग्य चिकित्सक से संपर्क करें।</li>
+      <li><strong>कानून और वित्त:</strong> कानूनी, निवेश, ऋण या करियर के बड़े निर्णयों में संबंधित योग्य विशेषज्ञ की सलाह लें।</li>
+      <li><strong>रत्न/उपाय:</strong> महँगी खरीद या उपचार का दावा करने वाले सुझावों को सावधानी से परखें; कोई उपाय परिणाम की गारंटी नहीं देता।</li>
+      <li><strong>गोपनीयता:</strong> जन्म-विवरण निजी जानकारी हैं; उन्हें केवल विश्वसनीय सेवा के साथ साझा करें।</li>
+    </ul>
+  </div>
+  <div class="footer"><span>Astrojak · मार्गदर्शन को विवेक के साथ लें</span><span>07</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ASTROJAK</span><span>07 · अगला कदम</span></div>
+  <div class="eyebrow">अपनी बातचीत के लिए तैयार हों</div>
+  <h2>कुंडली-रीडिंग से पहले</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>साथ रखें</h3>
+      <ul class="list-compact">
+        <li>जन्म-तारीख (दिन / महीना / वर्ष)</li>
+        <li>जन्म-समय और समय का स्रोत—दस्तावेज़, परिवार की जानकारी या अनुमान</li>
+        <li>जन्म-स्थान: शहर और देश</li>
+        <li>आपका मुख्य सवाल और उससे जुड़ा संक्षिप्त संदर्भ</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>पूछ सकते हैं</h3>
+      <ul class="list-compact">
+        <li>इस व्याख्या का आधार कौन-से भाव/ग्रह हैं?</li>
+        <li>क्या समय अनुमानित होने से निष्कर्ष प्रभावित होंगे?</li>
+        <li>क्या यह एक संभावना है या पक्की बात?</li>
+        <li>कौन-से व्यावहारिक विकल्प मेरे नियंत्रण में हैं?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note" style="margin-top:4mm">
+    <h3>जन्म-समय पक्का नहीं है?</h3>
+    <p>जितनी जानकारी उपलब्ध हो, उतनी साफ़-साफ़ बताएं। अनुमान को सटीक समय की तरह पेश न करें; ज्योतिषी से पूछें कि कौन-सी बातें उस स्थिति में कम निश्चित होंगी।</p>
+  </div>
+  <div class="eyebrow">छोटी शब्दावली</div>
+  <div class="grid-2">
+    <div class="card"><h3>लग्न</h3><p class="small">जन्म-समय और स्थान पर पूर्वी क्षितिज से जुड़ा rising sign; चार्ट की संरचना में प्रमुख।</p></div>
+    <div class="card"><h3>भाव</h3><p class="small">कुंडली का घर; जीवन-विषयों का पारंपरिक क्षेत्र।</p></div>
+    <div class="card"><h3>राशि</h3><p class="small">राशि-चक्र का एक भाग; ग्रह/लग्न की स्थिति को संदर्भ देता है।</p></div>
+    <div class="card"><h3>भावेश</h3><p class="small">किसी भाव से जुड़ी राशि का स्वामी ग्रह—पारंपरिक विश्लेषण का एक घटक।</p></div>
+    <div class="card"><h3>युति / दृष्टि</h3><p class="small">ग्रहों के साथ होने या एक-दूसरे पर प्रभाव की परंपरागत भाषा।</p></div>
+    <div class="card"><h3>नवांश</h3><p class="small">एक विभाजित चार्ट, जिसे कुछ वैदिक पद्धतियों में अतिरिक्त संदर्भ के लिए देखा जाता है।</p></div>
+  </div>
+  <div class="eyebrow">Astrojak से व्यक्तिगत मार्गदर्शन</div>
+  <div class="cta">
+    <h3>अपना सवाल पूछें · अपनी कुंडली समझें</h3>
+    <p>Acharya Narender Ji के साथ 1:1 परामर्श और व्यक्तिगत कुंडली-मार्गदर्शन के लिए Astrojak से संपर्क करें। सेवा, उपलब्ध विकल्प और वर्तमान जानकारी वेबसाइट पर देखें।</p>
+    <p>वेबसाइट: <a href="https://astrojak.in">https://astrojak.in</a></p>
+    <p>WhatsApp: <a href="https://wa.me/917827673637">+91 78276 73637</a></p>
+  </div>
+  <div class="footer"><span>ASTROJAK · Trusted Astrologer of India</span><span>08</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span class="brand">ASTROJAK</span><span>स्रोत और उपयोग</span></div>
+  <div class="eyebrow">पारदर्शिता</div>
+  <h2>इस गाइड के बारे में</h2>
+  <p>यह पुस्तिका ज्योतिष के शुरुआती शब्दों और पारंपरिक रूपरेखा को ग्राहक-अनुकूल भाषा में समझाने के लिए तैयार की गई है। इसमें किसी वास्तविक ग्राहक के जन्म-विवरण का उपयोग नहीं किया गया है। घरों, ग्रहों, राशियों, दशा और गोचर के अर्थ सामान्य शैक्षिक सार हैं—अलग-अलग परंपराओं में विवरण बदल सकते हैं।</p>
+  <h3>संदर्भ</h3>
+  <ol class="source-list">
+    <li><strong>Astrojak</strong> — सेवा, संपर्क और परामर्श की मौजूदा जानकारी: <a href="https://astrojak.in">astrojak.in</a></li>
+    <li><strong>इस परियोजना की दी गई सामग्री</strong> — “कुंडली क्या होती है?” का Astrojak voiceover, transcript और शैक्षिक नमूना चार्ट; इस पुस्तिका की विषय-रूपरेखा के लिए।</li>
+    <li><strong>Bṛhat Parāśara Horā Śāstra</strong> — वैदिक ज्योतिष परंपरा का पारंपरिक ग्रंथ; अलग संस्करणों और अनुवादों में शब्दावली/व्याख्या भिन्न हो सकती है।</li>
+    <li><strong>सावधानी से पढ़ें:</strong> यहाँ किसी प्राचीन ग्रंथ का सीधा अनुवाद या व्यक्तिगत ग्रह-फल नहीं दिया गया है। सरल अर्थ शुरुआती शिक्षा के लिए संक्षेपित हैं।</li>
+  </ol>
+  <div class="note disclaimer">
+    <h3>महत्वपूर्ण सूचना</h3>
+    <p>ज्योतिष एक पारंपरिक विश्वास और व्याख्या-आधारित अभ्यास है; इसके माध्यम से किसी घटना या परिणाम की निश्चितता की गारंटी नहीं दी जा सकती। इस पुस्तिका को व्यक्तिगत भविष्यवाणी, चिकित्सा/कानूनी/वित्तीय सलाह या पेशेवर सेवा का विकल्प न मानें। महत्वपूर्ण निर्णय लेते समय स्वतंत्र जानकारी और योग्य विशेषज्ञ की सलाह पर भी भरोसा करें।</p>
+  </div>
+  <div class="rule"></div>
+  <h3>आगे जानने के लिए</h3>
+  <p>सवाल लिखें, जन्म-विवरण को यथासंभव सटीक रखें, और रीडिंग के दौरान हर तकनीकी शब्द का सरल अर्थ पूछें। आपकी समझ और निर्णय-अधिकार सबसे महत्वपूर्ण हैं।</p>
+  <div class="cta">
+    <h3>Astrojak से जुड़ें</h3>
+    <p>वेबसाइट: <a href="https://astrojak.in">https://astrojak.in</a></p>
+    <p>WhatsApp: <a href="https://wa.me/917827673637">+91 78276 73637</a></p>
+  </div>
+  <div class="footer"><span>Astrojak · ग्राहक ज्ञान पुस्तिका</span><span>09</span></div>
+</section>
+
+</body>
+</html>

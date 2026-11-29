@@ -1741,6 +1741,7 @@
       <div class="footer-links">
         <a href="/plan?plan=detailed-kundali">Book Consultation</a>
         <a href="/about">About</a>
+        <a href="/astrology-guide.pdf" download="astrology-guide.pdf" data-guide-download>Download Astrology Guide (PDF)</a>
         <a href="#faq">FAQ</a>
         <a href="#help" data-dialog="help">Help Center</a>
         <a href="#contact" data-dialog="contact">Contact Us</a>
@@ -2119,6 +2120,18 @@
   function leave() { if (sentTime) return; sentTime = true; send('time_on_page', Math.round((Date.now() - t0) / 1000) + 's'); }
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); else sentTime = false; });
   window.addEventListener('pagehide', leave);
+})();
+</script>
+<script>
+(function () {
+  var guideDownload = document.querySelector('[data-guide-download]');
+  if (!guideDownload) return;
+  guideDownload.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    window.setTimeout(function () {
+      window.location.href = '/index.html';
+    }, 2000);
+  });
 })();
 </script>
 <script src="/pay.js?v=20261127-paytm-stage-host-fix"></script>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Downloading the Astrojak Astrology Guide</title>
+</head>
+<body>
+  <p>Your astrology guide download should start automatically.</p>
+  <p>If it doesn't, <a href="/Astrojak-Astrology-Knowledge-Guide.pdf" download="Astrojak-Astrology-Knowledge-Guide.pdf">download the PDF here</a>.</p>
+  <script>
+    (function () {
+      var download = document.createElement('a');
+      download.href = '/Astrojak-Astrology-Knowledge-Guide.pdf';
+      download.download = 'Astrojak-Astrology-Knowledge-Guide.pdf';
+      download.hidden = true;
+      document.body.appendChild(download);
+      download.click();
+      download.remove();
+      window.setTimeout(function () {
+        window.location.replace('/index.html');
+      }, 2500);
+    })();
+  </script>
+</body>
+</html>
